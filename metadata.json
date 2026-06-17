@@ -1,0 +1,6 @@
+{
+  "name": "MistriHub",
+  "description": "Connecting construction owners and contractors with verified skilled workers (Mistri, Mazdoor, Painters, Plumbers, Welder, Electricians) and building suppliers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
