@@ -569,29 +569,6 @@ export default function App() {
   const renderAppContent = () => {
     return (
       <div className="flex flex-col h-full bg-[#F1F5F9] text-slate-900 font-sans">
-        
-        {/* TOP BAR / BANNER */}
-        <div className="bg-amber-500 text-slate-950 px-3 py-1.5 text-xs font-bold flex justify-between items-center shrink-0 border-b border-amber-600">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="bg-slate-950 text-white px-1.5 py-0.5 rounded text-[10px] uppercase font-black tracking-wider shrink-0">MISTRI FAST PATH</span>
-            <span className="truncate text-[10px] sm:text-xs">
-              <span className="hidden leading-normal md:inline">{t.taglineHindiText} </span>
-              <span>{t.tagline}</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button
-              onClick={() => setLang(lang === "en" ? "hi" : "en")}
-              className="flex items-center gap-1 bg-white hover:bg-slate-100 text-slate-900 text-[10px] px-2 py-0.5 rounded cursor-pointer transition font-bold"
-            >
-              <Languages size={12} />
-              <span className="hidden xs:inline">{lang === "en" ? "हिन्दी" : "English"}</span>
-              <span className="xs:hidden">{lang === "en" ? "हिन्दी" : "EN"}</span>
-            </button>
-            <span className="text-slate-900/40 font-normal hidden xs:inline">|</span>
-            <span className="text-[10px] font-mono opacity-80 hidden xs:inline">UTC: 2026-06-17</span>
-          </div>
-        </div>
 
         {/* APP MAIN CONTAINER */}
         <div className="flex-1 flex overflow-hidden relative">
@@ -614,9 +591,18 @@ export default function App() {
 
             {/* Quick Login Info */}
             <div className="p-3 bg-slate-900 border-b border-slate-800">
-              <div className="flex items-center gap-2 text-xs">
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-                <span className="text-slate-300 font-medium">Role: {userRole}</span>
+              <div className="flex items-center justify-between text-xs mb-1.5">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                  <span className="text-slate-300 font-semibold">Role: {userRole}</span>
+                </div>
+                <button
+                  onClick={() => setLang(lang === "en" ? "hi" : "en")}
+                  className="flex items-center gap-1 bg-slate-800 hover:bg-slate-750 text-white text-[10px] px-1.5 py-0.5 rounded cursor-pointer transition font-bold border border-slate-700"
+                >
+                  <Languages size={10} />
+                  <span>{lang === "en" ? "हिन्दी" : "EN"}</span>
+                </button>
               </div>
               {isAppLoggedIn ? (
                 <div className="flex justify-between items-center mt-1">
@@ -989,7 +975,14 @@ export default function App() {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="bg-slate-800 text-amber-400 text-[8px] font-extrabold px-2 py-0.5 rounded border border-slate-700">
+                <button
+                  onClick={() => setLang(lang === "en" ? "hi" : "en")}
+                  className="flex items-center gap-1 bg-slate-800 hover:bg-slate-750 text-white text-[10px] px-2 py-1 rounded cursor-pointer transition font-bold border border-slate-700"
+                >
+                  <Languages size={10} />
+                  <span>{lang === "en" ? "हिन्दी" : "EN"}</span>
+                </button>
+                <span className="bg-slate-800 text-amber-400 text-[8px] font-extrabold px-2 py-1 rounded border border-slate-700">
                   {userRole}
                 </span>
               </div>
@@ -2831,73 +2824,10 @@ export default function App() {
     );
   };
 
-  {/* RENDER DUAL BEZELS (EMBEDDED FLUTTER SMARTPHONE SCREEN FOR HIGH-CRAFT SHOWCASE!) */}
+  {/* DIRECT RENDER RESPONSIVE SITE (PREPARED FOR GITHUB AND VERCEL) */}
   return (
-    <div className="h-screen w-full flex flex-col bg-[#0F172A] overflow-hidden">
-      
-      {/* GLOBAL VIEW MODE SWITCHER HEADER */}
-      <span className="bg-[#1e293b] text-slate-300 py-1.5 px-4 text-xs font-bold border-b border-slate-800 flex justify-between items-center shrink-0">
-        <span className="flex items-center gap-2">
-          <Smartphone size={14} className="text-amber-500" />
-          <span>MistriHub Multiverse Sandbox View (Flutter App + Web Engine)</span>
-        </span>
-        <div className="flex gap-2">
-          <button
-            onClick={() => setIsMobileMode(false)}
-            className={`px-3 py-0.5 rounded text-[10px] font-extrabold uppercase transition ${
-              !isMobileMode ? "bg-amber-500 text-slate-950 font-black shadow-md" : "bg-slate-700 hover:bg-slate-650 text-slate-200"
-            }`}
-          >
-            💻 Responsive Website Mode
-          </button>
-          
-          <button
-            onClick={() => setIsMobileMode(true)}
-            className={`px-3 py-0.5 rounded text-[10px] font-extrabold uppercase transition ${
-              isMobileMode ? "bg-amber-500 text-slate-950 font-black shadow-md" : "bg-slate-700 hover:bg-slate-650 text-slate-200"
-            }`}
-          >
-            📱 Flutter Android App Simulator Mode
-          </button>
-        </div>
-      </span>
-
-      {/* CORE DISPLAY PORT AREA */}
-      <div className="flex-1 overflow-hidden relative flex justify-center items-center">
-        {isMobileMode ? (
-          /* ANDROID APP MOCK FLUTTER CONTAINER FRAMEWORK */
-          <div className="relative w-[370px] h-[780px] bg-slate-950 rounded-[40px] p-[10px] shadow-2xl border-4 border-slate-700 flex flex-col overflow-hidden my-4">
-            
-            {/* Top camera Notch sensor cut and Time Bar */}
-            <div className="h-6 w-full shrink-0 flex justify-between items-center px-6 text-white text-[9px] font-bold select-none">
-              <span className="font-mono">10:48 AM</span>
-              <div className="w-16 h-4.5 bg-black rounded-b-xl absolute left-1/2 -translate-x-1/2 top-0 flex items-center justify-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#111] border border-slate-700/50"></div>
-              </div>
-              <div className="flex gap-1.5 items-center">
-                <span className="text-[8px] bg-amber-500 text-slate-950 text-[7px] font-black px-1 rounded">5G</span>
-                <span>VOLTE</span>
-              </div>
-            </div>
-
-            {/* Simulated Flutter Canvas Container */}
-            <div className="flex-1 bg-white rounded-[32px] overflow-hidden border border-slate-800">
-              {renderAppContent()}
-            </div>
-
-            {/* Bottom Android System Indicator navigation Pill */}
-            <div className="h-5 w-full shrink-0 flex justify-center items-center">
-              <div className="w-24 h-1 bg-slate-600/60 rounded-full"></div>
-            </div>
-          </div>
-        ) : (
-          /* RESPONSIVE DESKTOP/TABLET WEB CANVAS */
-          <div className="w-full h-full">
-            {renderAppContent()}
-          </div>
-        )}
-      </div>
-
+    <div className="h-screen w-full bg-[#F1F5F9] overflow-hidden">
+      {renderAppContent()}
     </div>
   );
 }
